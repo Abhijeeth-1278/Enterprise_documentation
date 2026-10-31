@@ -1,0 +1,62 @@
+[
+  {
+    "question": "How can I request an exchange or refund for a Microsoft subscription?",
+    "expected_answer_keywords": ["dashboard", "exchange", "refund", "subscription"],
+    "relevant_doc": "account _ Microsoft.pdf",
+    "type": "direct"
+  },
+  {
+    "question": "How do I set up multifactor authentication in the Microsoft 365 admin center?",
+    "expected_answer_keywords": ["multifactor", "authentication", "admin"],
+    "relevant_doc": "admincenterhelp _ Microsoft Learn.pdf",
+    "type": "direct"
+  },
+  {
+    "question": "How can I view quotas and request increases for Azure resources?",
+    "expected_answer_keywords": ["quotas", "view", "request", "increases"],
+    "relevant_doc": "Quotas _ Microsoft Learn.pdf",
+    "type": "direct"
+  },
+  {
+    "question": "What is Microsoft Cost Management and what does it help you do?",
+    "expected_answer_keywords": ["cost", "management", "analyze", "monitor", "optimize"],
+    "relevant_doc": "Billing_ Microsoft Learn.pdf",
+    "type": "direct"
+  },
+  {
+    "question": "Where can I find troubleshooting articles for .NET and Azure?",
+    "expected_answer_keywords": ["troubleshooting", "articles", "azure"],
+    "relevant_doc": "Microsoft troubleshooting documentation.pdf",
+    "type": "direct"
+  },
+  {
+    "question": "Can I get my money back if I need a refund on my Microsoft account?",
+    "expected_answer_keywords": ["refund", "subscription", "dashboard"],
+    "relevant_doc": "account _ Microsoft.pdf",
+    "type": "paraphrase"
+  },
+  {
+    "question": "Where can I create a cloud budget and track unexpected cost charges?",
+    "expected_answer_keywords": ["budget", "cost", "alerts"],
+    "relevant_doc": "Billing_ Microsoft Learn.pdf",
+    "type": "paraphrase"
+  },
+  {
+    "question": "What can an administrator manage under Users and groups in the admin center?",
+    "expected_answer_keywords": ["passwords", "users", "groups"],
+    "relevant_doc": "admincenterhelp _ Microsoft Learn.pdf",
+    "type": "natural_language"
+  },
+  {
+    "question": "How can developers use the Microsoft Learn MCP Server to create custom agents?",
+    "expected_answer_keywords": ["mcp", "server", "agent"],
+    "relevant_doc": "Microsoft Learn_ Build with answers in reach.pdf",
+    "type": "natural_language"
+  },
+  {
+    "question": "Does Microsoft Learn provide instructions for repairing a PlayStation 5 hardware fan?",
+    "expected_answer_keywords": ["don't have enough information", "available documents"],
+    "relevant_doc": "none",
+    "type": "unanswerable"
+  }
+]

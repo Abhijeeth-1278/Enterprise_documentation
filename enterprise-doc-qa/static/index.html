@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise Doc Q&amp;A Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <div class="header-brand">
+        <div class="header-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="header-title">Enterprise Doc Q&amp;A Assistant</h1>
+          <p class="header-subtitle">AI-Powered Document Intelligence</p>
+        </div>
+      </div>
+      <div class="header-status" id="health-status">
+        <span class="status-dot" id="status-dot"></span>
+        <span class="status-text" id="status-text">Checking...</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tab Navigation -->
+  <nav class="tab-nav" role="tablist" aria-label="Main navigation">
+    <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-documents" id="tab-documents" data-tab="documents">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+        <polyline points="13 2 13 9 20 9"/>
+      </svg>
+      Documents
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-ask" id="tab-ask" data-tab="ask">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      Ask Questions
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-evaluation" id="tab-evaluation" data-tab="evaluation">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="20" x2="18" y2="10"/>
+        <line x1="12" y1="20" x2="12" y2="4"/>
+        <line x1="6" y1="20" x2="6" y2="14"/>
+      </svg>
+      Evaluation
+    </button>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Documents Panel -->
+    <section class="tab-panel active" id="panel-documents" role="tabpanel" aria-labelledby="tab-documents">
+      <div class="panel-grid">
+        <!-- Upload Area -->
+        <div class="card upload-card">
+          <h2 class="card-title">Upload Documents</h2>
+          <p class="card-description">Upload enterprise documents to build your knowledge base. Supported formats: PDF, HTML, Markdown, and Text files.</p>
+          <div class="upload-area" id="upload-area" role="button" tabindex="0" aria-label="Drop files or folders here to upload">
+            <div class="upload-icon" aria-hidden="true">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <p class="upload-text">Drag &amp; drop files or entire folders here</p>
+            <p class="upload-subtext">Supports single files or recursive folder uploads</p>
+            <div class="upload-formats">
+              <span class="format-badge">PDF</span>
+              <span class="format-badge">HTML</span>
+              <span class="format-badge">MD</span>
+              <span class="format-badge">TXT</span>
+              <span class="format-badge folder-badge">📁 Folders</span>
+            </div>
+          </div>
+
+          <!-- Upload Action Buttons -->
+          <div class="upload-actions-row">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-browse-files">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+              Choose Files
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-browse-folder">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+              </svg>
+              Upload Folder
+            </button>
+          </div>
+
+          <input type="file" id="file-input" multiple accept=".pdf,.html,.htm,.md,.txt,.markdown" hidden aria-label="Select files to upload">
+          <input type="file" id="folder-input" webkitdirectory directory multiple hidden aria-label="Select folder to upload">
+          <!-- Upload Progress -->
+          <div class="upload-progress hidden" id="upload-progress">
+            <div class="progress-header">
+              <span class="progress-label">Uploading...</span>
+              <span class="progress-pct" id="progress-pct">0%</span>
+            </div>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="progress-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Indexed Documents -->
+        <div class="card documents-card">
+          <div class="card-header-row">
+            <h2 class="card-title">Indexed Documents</h2>
+            <button class="btn btn-danger btn-sm" id="btn-clear-docs" aria-label="Clear all documents">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+              </svg>
+              Clear All
+            </button>
+          </div>
+          <div class="doc-stats" id="doc-stats">
+            <div class="stat-item">
+              <span class="stat-value" id="stat-files">0</span>
+              <span class="stat-label">Files</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="stat-chunks">0</span>
+              <span class="stat-label">Chunks</span>
+            </div>
+          </div>
+          <div class="doc-list" id="doc-list">
+            <div class="empty-state" id="empty-docs">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+              </svg>
+              <p>No documents uploaded yet</p>
+              <p class="empty-hint">Upload documents to get started</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ask Questions Panel -->
+    <section class="tab-panel" id="panel-ask" role="tabpanel" aria-labelledby="tab-ask" hidden>
+      <div class="ask-layout">
+        <!-- Question History Sidebar -->
+        <aside class="history-sidebar" aria-label="Question history">
+          <h3 class="sidebar-title">Recent Questions</h3>
+          <div class="history-list" id="history-list">
+            <div class="empty-state small" id="empty-history">
+              <p>No questions yet</p>
+            </div>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="btn-clear-history" aria-label="Clear question history">Clear History</button>
+        </aside>
+
+        <!-- Question & Answer Area -->
+        <div class="qa-main">
+          <div class="card question-card">
+            <h2 class="card-title">Ask a Question</h2>
+            <p class="card-description">Ask questions about your uploaded documents. The AI will find relevant information and provide cited answers.</p>
+            <div class="question-input-row">
+              <label for="question-input" class="sr-only">Your question</label>
+              <textarea id="question-input" class="question-input" placeholder="e.g., What is the refund policy for CloudSync Pro?" rows="3" aria-label="Enter your question"></textarea>
+              <button class="btn btn-primary btn-ask" id="btn-ask" aria-label="Ask question">
+                <span class="btn-text">Ask</span>
+                <div class="spinner hidden" id="ask-spinner" aria-hidden="true"></div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Answer Area -->
+          <div class="card answer-card hidden" id="answer-card">
+            <!-- Conflict Warning -->
+            <div class="conflict-banner hidden" id="conflict-banner" role="alert">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+              <span id="conflict-text">Conflicting information detected across sources.</span>
+            </div>
+
+            <div class="answer-header">
+              <h2 class="card-title">Answer</h2>
+              <div class="confidence-badge" id="confidence-badge" aria-label="Confidence level">
+                <span class="confidence-dot" id="confidence-dot"></span>
+                <span id="confidence-text">—</span>
+              </div>
+            </div>
+            <div class="answer-body" id="answer-body"></div>
+
+            <!-- Citations -->
+            <div class="citations-section" id="citations-section">
+              <h3 class="citations-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+                Citations
+                <span class="citation-count" id="citation-count">0</span>
+              </h3>
+              <div class="citations-list" id="citations-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Evaluation Panel -->
+    <section class="tab-panel" id="panel-evaluation" role="tabpanel" aria-labelledby="tab-evaluation" hidden>
+      <div class="card eval-card">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">RAG Evaluation</h2>
+            <p class="card-description">Run evaluation metrics to verify overall answer accuracy and document groundedness across benchmark test questions.</p>
+          </div>
+          <button class="btn btn-primary" id="btn-evaluate" aria-label="Run evaluation">
+            <span class="btn-text">Run Evaluation</span>
+            <div class="spinner hidden" id="eval-spinner" aria-hidden="true"></div>
+          </button>
+        </div>
+
+        <!-- Metrics Table -->
+        <div class="eval-results hidden" id="eval-results">
+          <h3 class="section-title">Accuracy &amp; Groundedness Performance</h3>
+          <div class="metrics-grid" id="metrics-grid"></div>
+
+          <!-- Individual Results -->
+          <h3 class="section-title" style="margin-top:2rem;">Benchmark Question Results</h3>
+          <div class="eval-questions" id="eval-questions"></div>
+        </div>
+
+        <div class="empty-state" id="empty-eval">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          <p>No evaluation results yet</p>
+          <p class="empty-hint">Click &ldquo;Run Evaluation&rdquo; to measure quality across test questions</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>Powered by <strong>RAG + Gemini AI</strong></p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Enterprise Doc Q&A Server",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/enterprise-doc-qa/run.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/enterprise-doc-qa",
+      "envFile": "${workspaceFolder}/enterprise-doc-qa/.env"
+    },
+    {
+      "name": "Run Benchmark Evaluation",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/enterprise-doc-qa/test_eval.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/enterprise-doc-qa",
+      "envFile": "${workspaceFolder}/enterprise-doc-qa/.env"
+    },
+    {
+      "name": "Admin Ingest Sample Docs",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/enterprise-doc-qa/admin_ingest.py",
+      "args": ["--dir", "sample_docs"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/enterprise-doc-qa",
+      "envFile": "${workspaceFolder}/enterprise-doc-qa/.env"
+    }
+  ]
+}

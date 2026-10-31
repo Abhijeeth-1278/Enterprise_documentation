@@ -1,0 +1,10 @@
+{
+  "python.defaultInterpreterPath": "C:\\Users\\BHUVANA SRI\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/enterprise-doc-qa"
+  ],
+  "terminal.integrated.env.windows": {
+    "PYTHONPATH": "${workspaceFolder}/enterprise-doc-qa"
+  },
+  "python-envs.defaultEnvManager": "ms-python.python:system"
+}
